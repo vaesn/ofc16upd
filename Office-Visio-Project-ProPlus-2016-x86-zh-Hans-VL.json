@@ -1,0 +1,61 @@
+{
+  "OfficeSuite": [
+    {
+      "file": "SW_DVD5_Office_Professional_Plus_2016_W32_ChnSimp_MLF_X20-41351.iso",
+      "family": "Applications",
+      "version": "Office 2016",
+      "language": "Chinese - Simplified - (CN)",
+      "hashes": {
+        "CRC-32": "ff96b0b5",
+        "MD5": "49d97bd1b4dfeaaa6b45e3dd3803dac1",
+        "SHA-1": "0218f50774aab63af7755b0986cdb9972b853e44",
+        "SHA-256": "d2d54c139ac2f0d3d6e9b30e95b915df34339fd0f5c12f67f005d225649fd575",
+        "SHA-512": "abb09db0851963f1701ee33f018c2f359b8f33b68d9656b9074c7a73eb5454854dcce1f69eb55e05d7f21d5f7691887f37c3045d22225812c907a130e46e20c7",
+        "SHA3-256": "bc88bfc01db41aaed12a1b334a3a9d9b67149822f9f68b1d86627333c6503ef6",
+        "SHA3-512": "a316a67a607d7b3552e19dc3800c5741c3e89367b4a7926460834278c1f760266c86c93162c8c9871427dedf111c0277ee625a2c3cbcd449bc572ed2e251adc6"
+      },
+      "size": "940.744 MB (986441728 bytes)",
+      "rg-adguard_link": "https://files.rg-adguard.net/file/d9040e47-a048-99c6-442e-985aa5e27413",
+      "ntriver_link": "https://ntriver.org/drive?SW_DVD5_Office_Professional_Plus_2016_W32_ChnSimp_MLF_X20-41351.ISO",
+      "github_link": "https://v4.gh-proxy.org/https://github.com/vaesn/win-iso-archive/releases/download/office-2016-x86/SW_DVD5_Office_Professional_Plus_2016_W32_ChnSimp_MLF_X20-41351.ISO"
+    },
+    {
+      "file": "SW_DVD5_Visio_Pro_2016_W32_ChnSimp_MLF_X20-41580.iso",
+      "family": "Applications",
+      "version": "Office 2016",
+      "language": "Chinese - Simplified - (CN)",
+      "hashes": {
+        "CRC-32": "42e1653d",
+        "MD5": "96e008b110f308f1e424d11964d82ce0",
+        "SHA-1": "780046411eb18874aa2da7e4a11322557eb00d92",
+        "SHA-256": "a654c7b45a08daf2bc3c6afee81f0eaae83af3e3334796e347d50d2f01ad6947",
+        "SHA-512": "77d33bf7b906539392014c5c9503fec5be6cb7864a4b5615490f458165ad8ad3f1d30d5bc464f0ca07500e0ee148c7177faa557b1459df638540dbe63e97a45b",
+        "SHA3-256": "0ac2bb4f1b37a43189eb2dad3583ac860111d99f019b8ab9d8ebb66178bc8a8e",
+        "SHA3-512": "b12bc1d02a2b679aa856153c365775b9fef095cb2523b298e4cedb6e904d574aacf1f1ab729ba952a98ed7d0387083e54939f747d65b624bf6a3340351dcc439"
+      },
+      "size": "581.215 MB (609447936 bytes)",
+      "rg-adguard_link": "https://files.rg-adguard.net/file/a28f7b35-9d18-5518-bed3-e2899ec1cefb",
+      "ntriver_link": "https://ntriver.org/drive?SW_DVD5_Visio_Pro_2016_W32_ChnSimp_MLF_X20-41580.iso",
+      "github_link": "https://v4.gh-proxy.org/https://github.com/vaesn/win-iso-archive/releases/download/office-2016-x86/SW_DVD5_Visio_Pro_2016_W32_ChnSimp_MLF_X20-41580.iso"
+    },
+    {
+      "file": "SW_DVD5_Project_Pro_2016_W32_ChnSimp_MLF_X20-41511.iso",
+      "family": "Applications",
+      "version": "Office 2016",
+      "language": "Chinese - Simplified - (CN)",
+      "hashes": {
+        "CRC-32": "c73da2d7",
+        "MD5": "0ee0c8334e9f38efa9848a8b673fed45",
+        "SHA-1": "9102addc3e171a1df314f91f3467ba553518fa43",
+        "SHA-256": "8c7dde195e3e8c8f2275e4175319f7569be612a299d7c6f80d81215c5ea1ebd2",
+        "SHA-512": "26b5275245930cab871aed769f212c8a63499ee70adcceb677e83936f7e5dfd52f567c75b63e2c19faf2377f04eac799f0ab0d793409eab3720018c65f6488cc",
+        "SHA3-256": "ba655ace61ee6b9e181d8d30994c1ff13daca5550a6e0a0e42cbcfbd72b3c5d5",
+        "SHA3-512": "f821aa89b6245e4251194bcb37eba64db0bdf25b604c386243fb0cf00eaf2dfee86ccf8e10781c0f50e98fbf1fda2a68145ef9559e0937b4e3dd7c14102c207a"
+      },
+      "size": "529.49 MB (555210752 bytes)",
+      "rg-adguard_link": "https://files.rg-adguard.net/file/42501ef4-cea5-0924-d72e-8c57de17441d",
+      "ntriver_link": "https://ntriver.org/drive?SW_DVD5_Project_Pro_2016_W32_ChnSimp_MLF_X20-41511.ISO",
+      "github_link": "https://v4.gh-proxy.org/https://github.com/vaesn/win-iso-archive/releases/download/office-2016-x86/SW_DVD5_Project_Pro_2016_W32_ChnSimp_MLF_X20-41511.ISO"
+    }
+  ]
+}
