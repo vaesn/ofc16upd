@@ -1,0 +1,178 @@
+name: ofc16upd-x86
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+  
+env:
+  TAG_NAME: "office-2016-x86"
+  FINAL_ISO_NAME: "Office-Visio-Project-ProPlus-2016-x86-zh-Hans-VL-UPD.iso"
+jobs:
+  ofc16upd-x86:
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: 1. Get Office ISO
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        working-directory: .
+        run: |
+          # SW_DVD5_Office_Professional_Plus_2016_W32_ChnSimp_MLF_X20-41351.ISO
+          gh release download office-2016-x86 --repo vaesn/win-iso-archive --pattern "*41351.ISO" --dir ./
+          
+          # SW_DVD5_Visio_Pro_2016_W32_ChnSimp_MLF_X20-41580.iso
+          gh release download office-2016-x86 --repo vaesn/win-iso-archive --pattern "*41580.iso" --dir ./
+          
+          # SW_DVD5_Project_Pro_2016_W32_ChnSimp_MLF_X20-41511.ISO
+          gh release download office-2016-x86 --repo vaesn/win-iso-archive --pattern "*41511.ISO" --dir ./
+          
+          curl -L -o oscdimg.zip https://github.com/officialmofabs/oscdimg/raw/main/oscdimg-amd64.zip
+          
+          7z x oscdimg.zip -o"oscdimg" -y
+          
+          7z x *41351.ISO -o"ovp" -y
+          7z x *41580.iso -o"ovp" -y
+          7z x *41511.ISO -o"ovp" -y
+          
+          7z x OfficeUpsourcer2016.7z -o"ovp" -y
+          
+          Move-Item -Path ".\custom\prjpro.ww-config.xml" -Destination ".\ovp\prjpro.ww\config.xml" -Force
+          Move-Item -Path ".\custom\proplus.ww-config.xml" -Destination ".\ovp\proplus.ww\config.xml" -Force
+          Move-Item -Path ".\custom\vispro.ww-config.xml" -Destination ".\ovp\vispro.ww\config.xml" -Force
+
+          Get-ChildItem ".\ovp\updates" -Force | Remove-Item -Recurse -Force
+          
+          Get-ChildItem -Path . -Filter "*.ISO" -File | Remove-Item -Force
+
+      - name: 2. Get MSP Files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        working-directory: .
+        run: |
+          & .\get-msp-cab.bat ".\msp-files-office-2016-x86.txt"
+          
+          . "$env:GITHUB_WORKSPACE\utils\ShowDirectoryTree.ps1"
+          ShowDirectoryTree -Path "$env:GITHUB_WORKSPACE\mspcab" -CountRecursive
+          
+      - name: 3. Extract Cab Files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        working-directory: .
+        run: |
+          & .\extract-msp-cab.bat
+          
+          . "$env:GITHUB_WORKSPACE\utils\ShowTreeDetailed.ps1"
+          ShowTreeDetailed -Path "$env:GITHUB_WORKSPACE\extracted-msp\msp"
+          
+          Move-Item -Path ".\extracted-msp\msp\*.msp" -Destination ".\ovp\updates\" -Force
+          
+          . "$env:GITHUB_WORKSPACE\utils\ShowDirectoryTree.ps1"
+          ShowDirectoryTree -Path "$env:GITHUB_WORKSPACE\ovp\updates" -CountRecursive
+
+      - name: 4. _OfficeUpsourcer2016
+        working-directory: ./ovp
+        shell: pwsh
+        run: |
+          & cmd /c .\_OfficeUpsourcer2016.cmd
+          
+      - name: 5. Clear Cache
+        working-directory: .
+        shell: pwsh
+        run: |
+          Get-ChildItem ".\ovp\updates" -Force | Remove-Item -Recurse -Force
+          
+          Remove-Item -Path ".\ovp\*.cmd" -Force
+          Remove-Item -Path ".\ovp\_bin" -Recurse -Force
+          
+          Move-Item -Path ".\custom\*x86.MSP" -Destination ".\ovp\updates" -Force
+           
+          . "$env:GITHUB_WORKSPACE\utils\ShowTreeDetailed.ps1"
+          ShowTreeDetailed -Path "$env:GITHUB_WORKSPACE\ovp"
+          
+      - name: 6. Repack to ISO
+        shell: pwsh
+        working-directory: .
+        run: |
+          mkdir -Force D:\dist
+          
+          .\oscdimg\oscdimg.exe `
+              -m -o -u2 -udfver102 `
+              -l"OFFICE2016X86VL" ".\ovp" "D:\dist\${{ env.FINAL_ISO_NAME }}"
+
+      - name: 7. Split Archive
+        working-directory: .
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File .\utils\split-archive.ps1 `
+            -SrcDir       "D:\dist" `
+            -DistDir      "D:\assets" `
+            -RevisionName "${{ env.TAG_NAME }}"
+            
+      - name: 8. Delete Old Release
+        if: ${{ success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh release delete "${{ env.TAG_NAME }}" --cleanup-tag -y || true
+
+      - name: 9. Delete past completed runs of this workflow
+        if: ${{ success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh run list \
+            --repo "${{ github.repository }}" \
+            --workflow "${{ github.workflow }}" \
+            --limit 20 \
+            --json databaseId,status \
+            --jq '.[] | select(.status=="completed") | .databaseId' | while read -r run_id; do
+              if [ -z "$run_id" ]; then continue; fi
+              if [ "$run_id" = "${{ github.run_id }}" ]; then continue; fi
+              gh run delete "$run_id" --repo "${{ github.repository }}" || true
+            done
+
+      - name: 10. Build New Release
+        uses: softprops/action-gh-release@v3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          fail_on_unmatched_files: false
+          overwrite_files: true
+          tag_name: ${{ env.TAG_NAME }}
+          name: ${{ env.TAG_NAME }}
+          body: |
+            ## ${{ env.ISO_NAME }}
+            - **ARTIFACT**: ${{ env.ISO_NAME }}
+            - **SHA256**: ${{ env.SHA256 }}
+            - **Language**: zh_CN
+            - **File Size**: ${{ env.ISO_SIZEMB }} ， ${{ env.ISO_SIZEGB }}
+            ---
+            ${{ env.DOWNLOAD_LINKS }}
+            ---
+          files: |
+            D:/assets/*.ISO
+            D:/assets/*.7z.*
+
+      - name: 11. Update README
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -ExecutionPolicy Bypass -File .\utils\update-readme.ps1 -Marker "${{ env.TAG_NAME }}"
